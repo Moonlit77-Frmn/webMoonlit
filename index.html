@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonlit — Masa Depan Karir Anda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #080c14;
+    --deep: #0d1421;
+    --navy: #111d33;
+    --surface: #162040;
+    --rim: #1e2d4a;
+    --muted: #2a3d5e;
+    --silver: #8fa3bf;
+    --pale: #c8d8eb;
+    --white: #eef4fc;
+    --moon: #f0e6c8;
+    --gold: #d4aa5c;
+    --glow: #5b8fff;
+    --teal: #2de0c4;
+    --accent: #ff6b6b;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight);
+    color: var(--pale);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Stars Background */
+  .stars {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.3); }
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(8,12,20,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom-color: rgba(255,255,255,0.06);
+    padding: 14px 60px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: rotateStar 8s linear infinite;
+  }
+  @keyframes rotateStar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .logo-text span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+  .nav-cta:hover { color: var(--midnight); }
+  .nav-cta:hover::before { transform: translateX(0); }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: none;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    width: 24px; height: 1px;
+    background: var(--white);
+    transition: all 0.3s;
+    display: block;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    padding: 120px 60px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(91,143,255,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 80% 80%, rgba(45,224,196,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 10% 60%, rgba(212,170,92,0.06) 0%, transparent 50%);
+    z-index: -1;
+  }
+  .hero-moon {
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle at 35% 35%, var(--moon) 0%, #b8964a 40%, #6b4e1a 70%, transparent 100%);
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: moonFloat 6s ease-in-out infinite;
+  }
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.02); }
+  }
+  .hero-content { max-width: 680px; position: relative; }
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--teal);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--silver);
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--midnight);
+    border: none;
+    padding: 16px 36px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,170,92,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--pale);
+    border: 1px solid var(--rim);
+    padding: 16px 36px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--pale); color: var(--white); }
+  .hero-stats {
+    position: absolute;
+    right: 0; bottom: 80px;
+    display: flex; gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--gold); font-size: 1.5rem; }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px; left: 60px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease forwards 1.2s;
+    opacity: 0;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION COMMON */
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    font-size: 0.95rem;
+    color: var(--silver);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 24px 0;
+    border-top: 1px solid var(--rim);
+    border-bottom: 1px solid var(--rim);
+    overflow: hidden;
+    background: var(--deep);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 60px;
+    flex-shrink: 0;
+    transition: color 0.3s;
+  }
+  .marquee-item:hover { color: var(--gold); }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ABOUT */
+  #about { padding: 120px 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+  .about-card {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--rim);
+    padding: 30px;
+    transition: all 0.4s ease;
+  }
+  .about-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .about-card-1 { top: 0; left: 0; right: 80px; }
+  .about-card-2 { top: 50%; left: 80px; right: 0; transform: translateY(-50%); }
+  .about-card-3 { bottom: 0; left: 30px; right: 60px; }
+  .card-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .card-text { font-size: 0.83rem; color: var(--silver); line-height: 1.7; }
+  .about-connector {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px; height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--rim), transparent);
+  }
+
+  /* JOBS */
+  #jobs { padding: 120px 0; background: var(--deep); }
+  .jobs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .job-filters {
+    display: flex; gap: 8px;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--rim);
+    color: var(--silver);
+    padding: 8px 18px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    cursor: none;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--midnight);
+  }
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .job-card {
+    background: var(--surface);
+    border: 1px solid var(--rim);
+    padding: 30px;
+    transition: all 0.4s ease;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .job-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--teal));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .job-card:hover { border-color: rgba(212,170,92,0.3); transform: translateY(-4px); }
+  .job-card:hover::before { transform: scaleX(1); }
+  .job-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .job-dept {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .job-badge {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-full { background: rgba(45,224,196,0.1); color: var(--teal); border: 1px solid rgba(45,224,196,0.2); }
+  .badge-part { background: rgba(91,143,255,0.1); color: var(--glow); border: 1px solid rgba(91,143,255,0.2); }
+  .badge-remote { background: rgba(212,170,92,0.1); color: var(--gold); border: 1px solid rgba(212,170,92,0.2); }
+  .badge-contract { background: rgba(255,107,107,0.1); color: var(--accent); border: 1px solid rgba(255,107,107,0.2); }
+  .job-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .job-meta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .job-meta-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.78rem;
+    color: var(--silver);
+  }
+  .job-meta-item svg { opacity: 0.6; }
+  .job-salary {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .job-salary small { font-family: var(--font-body); font-size: 0.7rem; color: var(--silver); }
+  .job-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .job-tag {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    background: var(--navy);
+    color: var(--silver);
+    border: 1px solid var(--rim);
+    letter-spacing: 0.05em;
+  }
+  .job-apply {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--rim);
+  }
+  .job-deadline { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; }
+  .apply-btn {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .apply-btn:hover { gap: 14px; }
+  .apply-btn svg { transition: transform 0.3s; }
+  .apply-btn:hover svg { transform: translateX(4px); }
+
+  /* SERVICES */
+  #services { padding: 120px 0; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rim);
+    margin-top: 60px;
+    border: 1px solid var(--rim);
+  }
+  .service-item {
+    background: var(--midnight);
+    padding: 48px 36px;
+    transition: all 0.4s;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(212,170,92,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-item:hover { background: var(--deep); }
+  .service-item:hover::after { opacity: 1; }
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 28px;
+  }
+  .service-icon-wrap {
+    width: 52px; height: 52px;
+    border: 1px solid var(--rim);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    color: var(--gold);
+    font-size: 1.4rem;
+    transition: all 0.4s;
+  }
+  .service-item:hover .service-icon-wrap {
+    border-color: var(--gold);
+    background: rgba(212,170,92,0.08);
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .service-desc { font-size: 0.83rem; color: var(--silver); line-height: 1.8; }
+
+  /* TESTIMONIALS */
+  #testimonials { padding: 120px 0; background: var(--deep); }
+  .testimonials-slider { margin-top: 60px; position: relative; }
+  .testimonials-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--rim);
+    padding: 36px;
+    position: relative;
+    transition: all 0.4s;
+  }
+  .testimonial-card:hover { border-color: rgba(212,170,92,0.3); transform: translateY(-4px); }
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 0.6;
+    margin-bottom: 20px;
+  }
+  .testimonial-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--pale);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--midnight);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .author-role { font-size: 0.75rem; color: var(--silver); margin-top: 2px; }
+  .stars-rating {
+    display: flex; gap: 3px; margin-bottom: 20px;
+  }
+  .star-icon { color: var(--gold); font-size: 0.8rem; }
+
+  /* PROCESS */
+  #process { padding: 120px 0; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 70px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 50px; right: 50px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rim), var(--rim), transparent);
+  }
+  .process-step { text-align: center; position: relative; }
+  .step-circle {
+    width: 56px; height: 56px;
+    border: 1px solid var(--rim);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    background: var(--midnight);
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--silver);
+  }
+  .process-step:hover .step-circle {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212,170,92,0.08);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .step-desc { font-size: 0.8rem; color: var(--silver); line-height: 1.7; }
+
+  /* CTA SECTION */
+  #cta {
+    padding: 120px 0;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(212,170,92,0.06) 0%, transparent 70%);
+  }
+  .cta-content { text-align: center; position: relative; }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-desc {
+    font-size: 0.95rem;
+    color: var(--silver);
+    margin-bottom: 48px;
+  }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(8,12,20,0.9);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--navy);
+    border: 1px solid var(--rim);
+    padding: 50px;
+    max-width: 560px;
+    width: 90%;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s;
+  }
+  .modal-overlay.active .modal { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none;
+    color: var(--silver); font-size: 1.5rem;
+    cursor: none;
+    transition: color 0.3s;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .modal-subtitle { font-size: 0.82rem; color: var(--silver); margin-bottom: 32px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--rim);
+    color: var(--white);
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: var(--muted); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--midnight);
+    border: none;
+    padding: 14px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,170,92,0.3); }
+
+  /* FOOTER */
+  footer {
+    background: var(--midnight);
+    border-top: 1px solid var(--rim);
+    padding: 80px 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .logo-text { font-size: 1.4rem; margin-bottom: 16px; display: block; }
+  .footer-tagline { font-size: 0.83rem; color: var(--silver); line-height: 1.7; max-width: 260px; margin-bottom: 24px; }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid var(--rim);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 0.83rem;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--rim);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { font-size: 0.75rem; color: var(--muted); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-legal a:hover { color: var(--silver); }
+
+  /* SEARCH BAR */
+  .search-bar {
+    background: var(--surface);
+    border: 1px solid var(--rim);
+    padding: 40px;
+    margin-bottom: 50px;
+    display: flex; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    background: var(--navy);
+    border: 1px solid var(--rim);
+    color: var(--white);
+    padding: 12px 18px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .search-input::placeholder { color: var(--muted); }
+  .search-select {
+    background: var(--navy);
+    border: 1px solid var(--rim);
+    color: var(--silver);
+    padding: 12px 18px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    outline: none;
+    cursor: none;
+    transition: border-color 0.3s;
+    min-width: 150px;
+  }
+  .search-select:focus { border-color: var(--gold); }
+  .search-btn {
+    background: var(--gold);
+    color: var(--midnight);
+    border: none;
+    padding: 12px 28px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .search-btn:hover { opacity: 0.9; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--midnight);
+    z-index: 999;
+    padding: 100px 40px 40px;
+    flex-direction: column;
+    gap: 30px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rim);
+    padding-bottom: 16px;
+    transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: flex; }
+    #hero { padding: 120px 24px 80px; }
+    .hero-stats { position: static; margin-top: 40px; justify-content: flex-start; }
+    .container { padding: 0 24px; }
+    .about-grid, .testimonials-track, .process-steps { grid-template-columns: 1fr; }
+    .about-visual { height: auto; }
+    .about-card { position: static !important; transform: none !important; margin-bottom: 16px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .jobs-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .hero-desc { max-width: 100%; }
+    .process-steps::before { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .jobs-grid { grid-template-columns: 1fr; }
+  }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    padding: 16px 24px;
+    z-index: 3000;
+    font-size: 0.82rem;
+    color: var(--white);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .notification.show { transform: translateY(0); opacity: 1; }
+  .notif-icon { color: var(--teal); font-size: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon"></div>
+    <span class="logo-text">Moon<span>lit</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#jobs">Lowongan</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#process">Proses</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Daftar Sekarang</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="toggleMobileNav()">Tentang</a>
+  <a href="#jobs" onclick="toggleMobileNav()">Lowongan</a>
+  <a href="#services" onclick="toggleMobileNav()">Layanan</a>
+  <a href="#testimonials" onclick="toggleMobileNav()">Testimoni</a>
+  <a href="#process" onclick="toggleMobileNav()">Proses</a>
+  <button class="btn-primary" onclick="openModal(); toggleMobileNav()">Daftar Sekarang</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-moon"></div>
+  <div class="hero-content">
+    <div class="hero-label">Rekrutmen Profesional</div>
+    <h1 class="hero-title">
+      Karir Impian<br>
+      <em>Dimulai di Sini</em>
+    </h1>
+    <p class="hero-desc">Moonlit menghubungkan talenta terbaik Indonesia dengan perusahaan-perusahaan terkemuka. Temukan peluang karir yang sesuai dengan ambisi dan potensi Anda.</p>
+    <div class="hero-actions">
+      <a href="#jobs" class="btn-primary">Lihat Lowongan</a>
+      <a href="#about" class="btn-outline">Pelajari Lebih</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" id="stat1">0<span>+</span></div>
+      <div class="stat-label">Posisi Tersedia</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat2">0<span>+</span></div>
+      <div class="stat-label">Perusahaan Mitra</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat3">0<span>K+</span></div>
+      <div class="stat-label">Talenta Tersalurkan</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll untuk Menjelajah
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Teknologi <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Keuangan <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Manufaktur <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kesehatan <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pendidikan <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Retail <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Logistik <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Media <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Konsultansi <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Teknologi <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Keuangan <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Manufaktur <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kesehatan <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pendidikan <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Retail <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Logistik <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Media <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Konsultansi <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label reveal">Tentang Moonlit</div>
+        <h2 class="section-title reveal reveal-delay-1">Platform Karir<br><em>Generasi Berikutnya</em></h2>
+        <p class="section-desc reveal reveal-delay-2">Didirikan tahun 2019, Moonlit hadir sebagai jembatan antara profesional muda berbakat dengan ekosistem bisnis Indonesia yang terus berkembang pesat.</p>
+        <br>
+        <p class="section-desc reveal reveal-delay-3">Kami percaya bahwa setiap individu memiliki potensi luar biasa yang menunggu untuk ditemukan dan dikembangkan dalam lingkungan kerja yang tepat.</p>
+        <br>
+        <a href="#jobs" class="btn-primary reveal reveal-delay-4" style="margin-top:12px; display:inline-block;">Mulai Pencarian</a>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-card about-card-1">
+          <div class="card-icon">★</div>
+          <div class="card-title">Rekrutmen Cerdas</div>
+          <p class="card-text">Algoritma pencocokan berbasis AI memastikan kandidat terhubung dengan peluang yang paling relevan secara akurat.</p>
+        </div>
+        <div class="about-connector"></div>
+        <div class="about-card about-card-2">
+          <div class="card-icon">◈</div>
+          <div class="card-title">Jaringan Luas</div>
+          <p class="card-text">Lebih dari 500 perusahaan terkemuka dari berbagai industri mempercayakan rekrutmen mereka kepada Moonlit.</p>
+        </div>
+        <div class="about-card about-card-3">
+          <div class="card-icon">◎</div>
+          <div class="card-title">Karir Berkelanjutan</div>
+          <p class="card-text">Kami tidak hanya mencarikan pekerjaan — kami membangun fondasi karir jangka panjang yang bermakna bagi Anda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="container">
+    <div class="jobs-header">
+      <div>
+        <div class="section-label reveal">Lowongan Terkini</div>
+        <h2 class="section-title reveal reveal-delay-1">Temukan <em>Posisi Ideal</em><br>untuk Anda</h2>
+      </div>
+      <div class="job-filters reveal">
+        <button class="filter-btn active" onclick="filterJobs('all', this)">Semua</button>
+        <button class="filter-btn" onclick="filterJobs('full-time', this)">Full-Time</button>
+        <button class="filter-btn" onclick="filterJobs('remote', this)">Remote</button>
+        <button class="filter-btn" onclick="filterJobs('part-time', this)">Part-Time</button>
+      </div>
+    </div>
+    <div class="search-bar reveal">
+      <input type="text" class="search-input" id="jobSearch" placeholder="Cari posisi, keahlian, perusahaan..." oninput="searchJobs()">
+      <select class="search-select" id="locationFilter" onchange="searchJobs()">
+        <option value="">Semua Lokasi</option>
+        <option value="Jakarta">Jakarta</option>
+        <option value="Surabaya">Surabaya</option>
+        <option value="Bandung">Bandung</option>
+        <option value="Bali">Bali</option>
+        <option value="Remote">Remote</option>
+      </select>
+      <select class="search-select" id="salaryFilter" onchange="searchJobs()">
+        <option value="">Semua Gaji</option>
+        <option value="5-10">5 - 10 Juta</option>
+        <option value="10-20">10 - 20 Juta</option>
+        <option value="20+">20 Juta+</option>
+      </select>
+      <button class="search-btn" onclick="searchJobs()">Cari Kerja</button>
+    </div>
+    <div class="jobs-grid" id="jobsGrid">
+      <!-- Jobs rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="section-label reveal" style="justify-content:center;">Layanan Kami</div>
+      <h2 class="section-title reveal reveal-delay-1">Solusi Menyeluruh<br>untuk <em>Karir & Bisnis</em></h2>
+      <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;">Kami menyediakan ekosistem lengkap yang mendukung pertumbuhan karir individu dan kebutuhan rekrutmen perusahaan.</p>
+    </div>
+    <div class="services-grid reveal reveal-delay-2">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div class="service-icon-wrap">⚡</div>
+        <div class="service-title">Rekrutmen Eksekutif</div>
+        <p class="service-desc">Pencarian dan seleksi pemimpin senior untuk posisi strategis di berbagai industri dengan metodologi headhunting terpercaya.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div class="service-icon-wrap">◎</div>
+        <div class="service-title">Penempatan Profesional</div>
+        <p class="service-desc">Program pencocokan intensif untuk professional mid-level yang mencari lompatan karir signifikan dalam bidang keahlian mereka.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div class="service-icon-wrap">★</div>
+        <div class="service-title">Rekrutmen Massal</div>
+        <p class="service-desc">Solusi rekrutmen skala besar untuk perusahaan yang membutuhkan ratusan karyawan dalam waktu singkat dan terstruktur.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div class="service-icon-wrap">◈</div>
+        <div class="service-title">Konsultasi HR</div>
+        <p class="service-desc">Layanan konsultasi strategis untuk membangun sistem manajemen sumber daya manusia yang efektif dan berkelanjutan.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <div class="service-icon-wrap">▲</div>
+        <div class="service-title">Pelatihan & Pengembangan</div>
+        <p class="service-desc">Program upskilling dan reskilling yang dirancang untuk meningkatkan kompetensi dan daya saing tenaga kerja Indonesia.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">06</div>
+        <div class="service-icon-wrap">✦</div>
+        <div class="service-title">Assessment Center</div>
+        <p class="service-desc">Evaluasi mendalam terhadap kompetensi, kepribadian, dan potensi kandidat menggunakan alat penilaian psikometrik terkini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label reveal">Kata Mereka</div>
+    <h2 class="section-title reveal reveal-delay-1">Kisah <em>Sukses</em><br>dari Komunitas Kami</h2>
+    <div class="testimonials-track" style="margin-top:60px;">
+      <div class="testimonial-card reveal">
+        <div class="stars-rating">
+          <span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span>
+        </div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Moonlit benar-benar mengubah arah karir saya. Dalam waktu tiga minggu setelah mendaftar, saya sudah mendapat tawaran dari perusahaan tech terkemuka dengan paket kompensasi yang jauh melampaui ekspektasi.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AR</div>
+          <div>
+            <div class="author-name">Ahmad Rizki</div>
+            <div class="author-role">Senior Software Engineer, GoTech</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars-rating">
+          <span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span>
+        </div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Sebagai HR Manager, Moonlit membantu kami menemukan talenta berkualitas tinggi dengan proses yang sangat efisien. Tim konsultan mereka sangat profesional dan memahami kebutuhan bisnis kami.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SW</div>
+          <div>
+            <div class="author-name">Sari Wijayanti</div>
+            <div class="author-role">HR Director, Nusantara Finance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars-rating">
+          <span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span>
+        </div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Dari fresh graduate, Moonlit membantu saya memahami pasar kerja dan mempersiapkan diri secara optimal. Platform ini bukan hanya job board — ini adalah mentor karir digital terbaik.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DP</div>
+          <div>
+            <div class="author-name">Dewi Pratiwi</div>
+            <div class="author-role">Product Manager, StartupID</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div style="text-align:center; max-width:550px; margin: 0 auto 20px;">
+      <div class="section-label reveal" style="justify-content:center;">Bagaimana Cara Kerja</div>
+      <h2 class="section-title reveal reveal-delay-1">Proses <em>Sederhana,</em><br>Hasil Luar Biasa</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-circle">01</div>
+        <div class="step-title">Daftar & Lengkapi Profil</div>
+        <p class="step-desc">Buat akun dan isi profil profesional Anda secara lengkap termasuk pengalaman, pendidikan, dan keahlian.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-circle">02</div>
+        <div class="step-title">Eksplorasi Lowongan</div>
+        <p class="step-desc">Jelajahi ribuan lowongan dari perusahaan terkemuka dan gunakan filter canggih untuk menemukan yang terbaik.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-circle">03</div>
+        <div class="step-title">Lamar dengan Sekali Klik</div>
+        <p class="step-desc">Kirim lamaran dengan mudah menggunakan profil yang telah Anda lengkapi. Satu klik untuk banyak peluang.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-circle">04</div>
+        <div class="step-title">Raih Karir Impian</div>
+        <p class="step-desc">Tim konsultan kami akan mendampingi Anda hingga mendapatkan tawaran kerja yang sesuai dan memulai babak baru.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-content reveal">
+      <div class="section-label" style="justify-content:center;">Mulai Perjalanan Anda</div>
+      <h2 class="cta-title">Siap Menemukan<br><em>Karir Terbaik Anda?</em></h2>
+      <p class="cta-desc">Bergabunglah dengan lebih dari 50.000 profesional yang telah menemukan karir impian mereka melalui Moonlit.</p>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="openModal()">Daftar Gratis Sekarang</button>
+        <a href="#jobs" class="btn-outline">Lihat Semua Lowongan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Moon<span>lit</span></span>
+        <p class="footer-tagline">Platform rekrutmen profesional yang menghubungkan talenta terbaik Indonesia dengan peluang karir tanpa batas.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">tw</a>
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">yt</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Perusahaan</div>
+        <ul class="footer-links">
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Tim Kami</a></li>
+          <li><a href="#">Karir di Moonlit</a></li>
+          <li><a href="#">Blog & Insight</a></li>
+          <li><a href="#">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Untuk Pencari Kerja</div>
+        <ul class="footer-links">
+          <li><a href="#">Cari Lowongan</a></li>
+          <li><a href="#">Upload CV</a></li>
+          <li><a href="#">Tips Karir</a></li>
+          <li><a href="#">Kalkulator Gaji</a></li>
+          <li><a href="#">Kursus Online</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Untuk Perusahaan</div>
+        <ul class="footer-links">
+          <li><a href="#">Pasang Lowongan</a></li>
+          <li><a href="#">Cari Kandidat</a></li>
+          <li><a href="#">Paket Rekrutmen</a></li>
+          <li><a href="#">Konsultasi HR</a></li>
+          <li><a href="#">Assessment Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Moonlit. Seluruh hak cipta dilindungi undang-undang.</div>
+      <div class="footer-legal">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat & Ketentuan</a>
+        <a href="#">Cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Bergabung dengan Moonlit</div>
+    <p class="modal-subtitle">Daftarkan diri Anda dan mulai perjalanan karir yang luar biasa</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nama Depan</label>
+        <input type="text" class="form-input" placeholder="Budi">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nama Belakang</label>
+        <input type="text" class="form-input" placeholder="Santoso">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="budi@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nomor Telepon</label>
+      <input type="tel" class="form-input" placeholder="+62 812 3456 7890">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bidang Keahlian</label>
+      <select class="form-input form-select" style="cursor:none;">
+        <option value="">Pilih Bidang Keahlian</option>
+        <option>Teknologi & IT</option>
+        <option>Keuangan & Akuntansi</option>
+        <option>Marketing & Sales</option>
+        <option>Human Resources</option>
+        <option>Operasional & Logistik</option>
+        <option>Desain & Kreatif</option>
+        <option>Hukum & Compliance</option>
+        <option>Lainnya</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Daftar Sekarang — Gratis</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <span class="notif-icon">✓</span>
+  <span id="notifText">Pendaftaran berhasil! Tim kami akan menghubungi Anda segera.</span>
+</div>
+
+<script>
+  // =====================
+  // STARS
+  // =====================
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    const size = Math.random() * 2 + 0.5;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --d: ${2 + Math.random() * 4}s;
+      --delay: ${Math.random() * 5}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // =====================
+  // CURSOR
+  // =====================
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX - 6 + 'px';
+    cursor.style.top = mouseY - 6 + 'px';
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX - 18 + 'px';
+    cursorRing.style.top = ringY - 18 + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button, .job-card, .service-item, .testimonial-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      cursorRing.style.width = '60px';
+      cursorRing.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      cursorRing.style.width = '36px';
+      cursorRing.style.height = '36px';
+    });
+  });
+
+  // =====================
+  // NAVBAR SCROLL
+  // =====================
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // =====================
+  // MOBILE NAV
+  // =====================
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // =====================
+  // COUNTER ANIMATION
+  // =====================
+  function animateCounter(el, target, suffix = '') {
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.innerHTML = Math.floor(current) + '<span>' + suffix + '</span>';
+    }, 25);
+  }
+
+  let statsAnimated = false;
+  const statsObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !statsAnimated) {
+      statsAnimated = true;
+      animateCounter(document.getElementById('stat1'), 1240, '+');
+      animateCounter(document.getElementById('stat2'), 580, '+');
+      animateCounter(document.getElementById('stat3'), 52, 'K+');
+    }
+  });
+  statsObserver.observe(document.getElementById('stat1'));
+
+  // =====================
+  // REVEAL ON SCROLL
+  // =====================
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // =====================
+  // JOB DATA
+  // =====================
+  const jobsData = [
+    { id: 1, dept: 'Teknologi', title: 'Senior Full-Stack Engineer', company: 'TechNova Indonesia', location: 'Jakarta', type: 'full-time', salary: 'Rp 25 – 40', tags: ['React', 'Node.js', 'PostgreSQL'], deadline: '31 Des 2025', badge: 'Full-Time', badgeClass: 'badge-full' },
+    { id: 2, dept: 'Pemasaran', title: 'Digital Marketing Manager', company: 'BrandCo', location: 'Remote', type: 'remote', salary: 'Rp 18 – 28', tags: ['SEO', 'Google Ads', 'Meta Ads'], deadline: '28 Des 2025', badge: 'Remote', badgeClass: 'badge-remote' },
+    { id: 3, dept: 'Keuangan', title: 'Financial Analyst Senior', company: 'Nusantara Finance', location: 'Surabaya', type: 'full-time', salary: 'Rp 20 – 32', tags: ['Excel', 'SAP', 'Financial Model'], deadline: '15 Jan 2026', badge: 'Full-Time', badgeClass: 'badge-full' },
+    { id: 4, dept: 'Desain', title: 'Product Designer (UI/UX)', company: 'StartupID', location: 'Bandung', type: 'full-time', salary: 'Rp 15 – 25', tags: ['Figma', 'Prototyping', 'User Research'], deadline: '5 Jan 2026', badge: 'Full-Time', badgeClass: 'badge-full' },
+    { id: 5, dept: 'Operasional', title: 'Supply Chain Specialist', company: 'Logistik Prima', location: 'Jakarta', type: 'contract', salary: 'Rp 12 – 18', tags: ['SCM', 'ERP', 'Inventory'], deadline: '20 Des 2025', badge: 'Kontrak', badgeClass: 'badge-contract' },
+    { id: 6, dept: 'HR', title: 'Talent Acquisition Lead', company: 'PeopleFirst', location: 'Remote', type: 'remote', salary: 'Rp 14 – 22', tags: ['Recruiting', 'ATS', 'Employer Branding'], deadline: '10 Jan 2026', badge: 'Remote', badgeClass: 'badge-remote' },
+    { id: 7, dept: 'Data & AI', title: 'Data Scientist ML Engineer', company: 'AI Nusantara', location: 'Jakarta', type: 'full-time', salary: 'Rp 30 – 50', tags: ['Python', 'TensorFlow', 'SQL'], deadline: '25 Jan 2026', badge: 'Full-Time', badgeClass: 'badge-full' },
+    { id: 8, dept: 'Hukum', title: 'Corporate Legal Counsel', company: 'Advoket & Partners', location: 'Jakarta', type: 'full-time', salary: 'Rp 22 – 38', tags: ['Corporate Law', 'Contract', 'Compliance'], deadline: '8 Jan 2026', badge: 'Full-Time', badgeClass: 'badge-full' },
+    { id: 9, dept: 'Kreatif', title: 'Content Creator & Strategist', company: 'MediaHub', location: 'Bali', type: 'part-time', salary: 'Rp 8 – 14', tags: ['Video', 'Copywriting', 'Social Media'], deadline: '30 Des 2025', badge: 'Part-Time', badgeClass: 'badge-part' },
+  ];
+
+  let currentFilter = 'all';
+
+  function renderJobs(jobs) {
+    const grid = document.getElementById('jobsGrid');
+    if (jobs.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--silver);">
+        <div style="font-family:var(--font-display);font-size:2rem;margin-bottom:12px;color:var(--muted)">Tidak Ada Hasil</div>
+        <p>Coba ubah filter atau kata kunci pencarian Anda.</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = jobs.map(job => `
+      <div class="job-card" data-type="${job.type}" data-location="${job.location}">
+        <div class="job-top">
+          <div class="job-dept">${job.dept}</div>
+          <span class="job-badge ${job.badgeClass}">${job.badge}</span>
+        </div>
+        <div class="job-title">${job.title}</div>
+        <div class="job-meta">
+          <span class="job-meta-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${job.location}
+          </span>
+          <span class="job-meta-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            ${job.company}
+          </span>
+        </div>
+        <div class="job-salary">${job.salary} <small>Juta/Bln</small></div>
+        <div class="job-tags">${job.tags.map(t => `<span class="job-tag">${t}</span>`).join('')}</div>
+        <div class="job-apply">
+          <span class="job-deadline">Tutup: ${job.deadline}</span>
+          <button class="apply-btn" onclick="applyJob('${job.title}')">
+            Lamar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterJobs(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    searchJobs();
+  }
+
+  function searchJobs() {
+    const query = document.getElementById('jobSearch').value.toLowerCase();
+    const loc = document.getElementById('locationFilter').value;
+    const sal = document.getElementById('salaryFilter').value;
+
+    let filtered = jobsData.filter(job => {
+      const matchType = currentFilter === 'all' || job.type === currentFilter;
+      const matchSearch = !query ||
+        job.title.toLowerCase().includes(query) ||
+        job.company.toLowerCase().includes(query) ||
+        job.dept.toLowerCase().includes(query) ||
+        job.tags.some(t => t.toLowerCase().includes(query));
+      const matchLoc = !loc || job.location === loc;
+      let matchSal = true;
+      if (sal) {
+        const num = parseInt(job.salary.replace(/\D.*/, ''));
+        if (sal === '5-10') matchSal = num >= 5 && num <= 10;
+        if (sal === '10-20') matchSal = num > 10 && num <= 20;
+        if (sal === '20+') matchSal = num > 20;
+      }
+      return matchType && matchSearch && matchLoc && matchSal;
+    });
+
+    renderJobs(filtered);
+  }
+
+  function applyJob(title) {
+    showNotification(`Lamaran untuk "${title}" berhasil dikirim! Kami akan menghubungi Anda segera.`);
+  }
+
+  renderJobs(jobsData);
+
+  // =====================
+  // MODAL
+  // =====================
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function submitForm() {
+    closeModal();
+    showNotification('Pendaftaran berhasil! Tim kami akan menghubungi Anda dalam 1x24 jam.');
+  }
+
+  // =====================
+  // NOTIFICATION
+  // =====================
+  function showNotification(msg) {
+    const notif = document.getElementById('notification');
+    document.getElementById('notifText').textContent = msg;
+    notif.classList.add('show');
+    setTimeout(() => notif.classList.remove('show'), 4000);
+  }
+
+  // =====================
+  // ESC KEY
+  // =====================
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
